@@ -28,7 +28,7 @@ ps_interface =
   std::make_unique<p9n_interface::PlayStationInterface>(hw_type);
 ```
 
-2. Set `sensor_msg::msg::joy` to interface. Then you can access any button state via the interface.
+2. Set `sensor_msgs::msg::Joy` to interface. Then you can access any button state via the interface.
 ```cpp
 void Example::onJoyCallback(sensor_msgs::msg::Joy::ConstSharedPtr joy_msg) {
   ps_interface->setJoyMsg(joy_msg);  // set joy message to interface
@@ -76,6 +76,33 @@ void Example::onJoyCallback(sensor_msgs::msg::Joy::ConstSharedPtr joy_msg) {
 Velocity is decided as below.
 ![Image](./media/joy2vel.png)
 
+
+## Launch the teleop node
+
+```sh
+ros2 launch p9n_bringup teleop.launch.py
+```
+
+`teleop.launch.py` takes the following arguments.
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `hw_type` | `DualSense` | Controller type (`DualShock3`, `DualShock4` or `DualSense`) |
+| `topic_name` | `cmd_vel` | Topic name of the published velocity commands |
+| `linear_speed` | `0.2` | Maximum linear speed |
+| `angular_speed` | `0.6` | Maximum angular speed |
+
+`teleop_turtlesim.launch.py` also starts turtlesim and takes `hw_type`
+(default `DualSense`) and `topic_name` (default `/turtle1/cmd_vel`).
+
+## Topics of `teleop_twist_joy_node`
+
+| Direction | Topic | Type |
+| --- | --- | --- |
+| Subscribe | `joy` | `sensor_msgs/msg/Joy` |
+| Publish | `cmd_vel` | `geometry_msgs/msg/Twist` |
+
+The publish topic name can be changed with the `topic_name` launch argument.
 
 ## Acknowledgements
 We acknowledge attribute and gratitude to the following resources in creating this package.
