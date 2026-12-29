@@ -18,6 +18,43 @@ PlayStation Joy Controller Interface Package for ROS2.
 | **humble** | [`humble`](https://github.com/HarvestX/PlayStation-JoyInterface-ROS2/tree/humble) | [![Humble CI](https://github.com/HarvestX/PlayStation-JoyInterface-ROS2/actions/workflows/ci_humble.yml/badge.svg?branch=main)](https://github.com/HarvestX/PlayStation-JoyInterface-ROS2/actions/workflows/ci_humble.yml?branch=main)
 
 
+## Dependencies
+
+The packages in this repository depend on the following ROS 2 packages,
+as declared in each package's `package.xml`:
+
+| Package | Used by |
+| --- | --- |
+| `rclcpp` | `p9n_interface`, `p9n_test` |
+| `rclcpp_components` | `p9n_node`, `p9n_example`, `p9n_test` |
+| `sensor_msgs` | `p9n_interface` |
+| `geometry_msgs` | `p9n_node` |
+| `joy` | `p9n_node`, `p9n_bringup`, `p9n_example`, `p9n_test` (runtime) |
+| `turtlesim` | `p9n_bringup` (runtime, only for `teleop_turtlesim.launch.py`) |
+
+## Build
+
+The `humble` branch targets ROS 2 Humble on Ubuntu 22.04.
+
+```sh
+# Create a ROS 2 workspace (skip if you already have one)
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+
+# Clone this repository
+git clone -b humble https://github.com/1222-takeshi/PlayStation-JoyInterface-ROS2.git
+
+# Install dependencies
+cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
+
+# Build
+colcon build --symlink-install
+
+# Source the workspace
+source install/setup.bash
+```
+
 ## How to use the interface library
 1. Initialize controller interface with the specific hardware type.
 ```cpp
